@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Add Classroom - Classroom Reservation{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="text-white fw-bold">
+            <i class="bi bi-plus-circle"></i> Add New Classroom
+        </h1>
+        <p class="text-white-50">Create a new classroom for reservations</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('add_classroom') }}">
+                    <div class="mb-4">
+                        <label for="name" class="form-label fw-bold">Classroom Name</label>
+                        <input type="text" class="form-control form-control-lg" id="name" name="name" 
+                               placeholder="e.g., Room 101, Lab A, Conference Hall" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="capacity" class="form-label fw-bold">Capacity</label>
+                        <input type="number" class="form-control form-control-lg" id="capacity" name="capacity" 
+                               placeholder="Maximum number of seats" min="1" required>
+                        <small class="text-muted">Enter the maximum number of people this classroom can accommodate</small>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Classroom
+                        </button>
+                        <a href="{{ url_for('classrooms') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

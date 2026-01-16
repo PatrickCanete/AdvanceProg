@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Classroom Reservation{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="text-white fw-bold">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </h1>
+        <p class="text-white-50">Welcome back, {{ session.username }}!</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Student Stats -->
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">Available Classrooms</h5>
+                    <h3 class="mt-2">{{ stats.classrooms }}</h3>
+                </div>
+                <i class="bi bi-door-open" style="font-size: 3rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">My Reservations</h5>
+                    <h3 class="mt-2">{{ stats.my_reservations }}</h3>
+                </div>
+                <i class="bi bi-calendar-check" style="font-size: 3rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    {% if session.role == 'admin' %}
+    <!-- Admin Stats -->
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">Total Reservations</h5>
+                    <h3 class="mt-2">{{ stats.total_reservations }}</h3>
+                </div>
+                <i class="bi bi-list-check" style="font-size: 3rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">Total Users</h5>
+                    <h3 class="mt-2">{{ stats.total_users }}</h3>
+                </div>
+                <i class="bi bi-people" style="font-size: 3rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-4"><i class="bi bi-lightning-charge"></i> Quick Actions</h4>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('reserve') }}" class="btn btn-primary w-100 py-3">
+                            <i class="bi bi-calendar-plus"></i><br>
+                            <span class="d-block mt-2">Make Reservation</span>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('my_reservations') }}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="bi bi-calendar-check"></i><br>
+                            <span class="d-block mt-2">View My Reservations</span>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('classrooms') }}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="bi bi-door-open"></i><br>
+                            <span class="d-block mt-2">Browse Classrooms</span>
+                        </a>
+                    </div>
+                    {% if session.role == 'admin' %}
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('add_classroom') }}" class="btn btn-success w-100 py-3">
+                            <i class="bi bi-plus-circle"></i><br>
+                            <span class="d-block mt-2">Add New Classroom</span>
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('all_reservations') }}" class="btn btn-info w-100 py-3">
+                            <i class="bi bi-list-check"></i><br>
+                            <span class="d-block mt-2">View All Reservations</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

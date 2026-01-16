@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}My Reservations - Classroom Reservation{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="text-white fw-bold">
+            <i class="bi bi-calendar-check"></i> My Reservations
+        </h1>
+        <p class="text-white-50">View and manage your classroom reservations</p>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('reserve') }}" class="btn btn-light">
+            <i class="bi bi-plus-circle"></i> New Reservation
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if reservations %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Reservation ID</th>
+                        <th>Classroom</th>
+                        <th>Date</th>
+                        <th>Time Slot</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td><strong>#{{ reservation.id }}</strong></td>
+                        <td>
+                            <i class="bi bi-door-closed"></i> 
+                            {{ reservation.classroom_name }}
+                        </td>
+                        <td>{{ reservation.date.strftime('%B %d, %Y') }}</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                <i class="bi bi-clock"></i> {{ reservation.time_slot }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">
+                                <i class="bi bi-people"></i> {{ reservation.capacity }} seats
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-warning text-dark">Upcoming</span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('delete_reservation', reservation_id=reservation.id) }}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to cancel this reservation?')">
+                                <i class="bi bi-trash"></i> Cancel
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x" style="font-size: 4rem; color: #ccc;"></i>
+            <p class="text-muted mt-3 mb-3">You haven't made any reservations yet.</p>
+            <a href="{{ url_for('reserve') }}" class="btn btn-primary">
+                <i class="bi bi-calendar-plus"></i> Make Your First Reservation
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add current date for status comparison
+    const now = new Date();
+    document.addEventListener('DOMContentLoaded', function() {
+        // Status badges are already rendered server-side
+    });
+</script>
+{% endblock %}

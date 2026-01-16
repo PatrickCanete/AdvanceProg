@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Make Reservation - Classroom Reservation{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="text-white fw-bold">
+            <i class="bi bi-calendar-plus"></i> Make a Reservation
+        </h1>
+        <p class="text-white-50">Reserve a classroom for your needs</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('reserve') }}">
+                    <div class="mb-4">
+                        <label for="classroom_id" class="form-label fw-bold">Select Classroom</label>
+                        <select class="form-select form-select-lg" id="classroom_id" name="classroom_id" required>
+                            <option value="">Choose a classroom...</option>
+                            {% for classroom in classrooms %}
+                            <option value="{{ classroom.id }}">
+                                {{ classroom.name }} (Capacity: {{ classroom.capacity }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="date" class="form-label fw-bold">Reservation Date</label>
+                        <input type="date" class="form-control form-control-lg" id="date" name="date" 
+                               min="{{ today }}" required>
+                        <small class="text-muted">Select a date for your reservation</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="start_time" class="form-label fw-bold">Start Time</label>
+                            <input type="time" class="form-control form-control-lg" id="start_time" name="start_time" required>
+                            <small class="text-muted">e.g., 09:00</small>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="end_time" class="form-label fw-bold">End Time</label>
+                            <input type="time" class="form-control form-control-lg" id="end_time" name="end_time" required>
+                            <small class="text-muted">e.g., 11:00</small>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> 
+                        <strong>Instructions:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Select your desired classroom and date</li>
+                            <li>Enter start time and end time (e.g., 09:00 to 11:00)</li>
+                            <li>End time must be after start time</li>
+                            <li>You'll be notified if there's a scheduling conflict</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Confirm Reservation
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.setAttribute('value', today);
+        
+        // Validate end time is after start time
+        const startTime = document.getElementById('start_time');
+        const endTime = document.getElementById('end_time');
+        
+        function validateTimes() {
+            if (startTime.value && endTime.value) {
+                if (endTime.value <= startTime.value) {
+                    endTime.setCustomValidity('End time must be after start time');
+                } else {
+                    endTime.setCustomValidity('');
+                }
+            }
+        }
+        
+        startTime.addEventListener('change', validateTimes);
+        endTime.addEventListener('change', validateTimes);
+        
+        // Suggest common time ranges
+        startTime.addEventListener('focus', function() {
+            if (!this.value) {
+                this.value = '08:00';
+            }
+        });
+        
+        endTime.addEventListener('focus', function() {
+            if (!this.value && startTime.value) {
+                const start = startTime.value.split(':');
+                const hour = parseInt(start[0]) + 2; // Default 2 hours
+                this.value = hour.toString().padStart(2, '0') + ':' + start[1];
+            }
+        });
+    });
+</script>
+{% endblock %}
